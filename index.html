@@ -20,15 +20,49 @@ height:100vh;
 .poster{
 text-align:center;
 color:white;
-z-index:2;
+position:absolute;
 }
 
 h1{
 font-size:60px;
+margin-top:20px;
 }
 
 h2{
 font-size:45px;
+}
+
+svg{
+width:300px;
+height:300px;
+}
+
+path{
+
+stroke:red;
+stroke-width:8;
+
+fill:transparent;
+
+stroke-dasharray:1000;
+stroke-dashoffset:1000;
+
+animation:
+draw 3s ease forwards,
+fillheart 2s ease 3s forwards;
+
+}
+
+@keyframes draw{
+to{
+stroke-dashoffset:0;
+}
+}
+
+@keyframes fillheart{
+to{
+fill:red;
+}
 }
 
 .heart{
@@ -54,13 +88,20 @@ opacity:0;
 <body>
 
 <div class="poster">
+
+<svg viewBox="0 0 512 512">
+<path d="M256 464s-208-128-208-272c0-88 72-144 144-144 56 0 96 32 120 72 24-40 64-72 120-72 72 0 144 56 144 144 0 144-208 272-208 272z"/>
+</svg>
+
 <h1>Happy Birthday 🎉</h1>
 <h2 id="name"></h2>
+
 </div>
 
 <script>
 
 const params = new URLSearchParams(window.location.search);
+
 const name = params.get("name") || "My Friend";
 
 document.getElementById("name").innerText = name;
@@ -68,11 +109,150 @@ document.getElementById("name").innerText = name;
 function createHeart(){
 
 const heart=document.createElement("div")
+
 heart.className="heart"
+
 heart.innerHTML="❤"
 
 heart.style.left=Math.random()*100+"vw"
+
 heart.style.fontSize=(20+Math.random()*40)+"px"
+
+heart.style.animationDuration=(3+Math.random()*5)+"s"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},7000)
+
+}
+
+setInterval(createHeart,300)
+
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.poster{
+text-align:center;
+color:white;
+position:absolute;
+}
+
+h1{
+font-size:60px;
+margin-top:20px;
+}
+
+h2{
+font-size:45px;
+}
+
+svg{
+width:300px;
+height:300px;
+}
+
+path{
+
+stroke:red;
+stroke-width:8;
+
+fill:transparent;
+
+stroke-dasharray:1000;
+stroke-dashoffset:1000;
+
+animation:
+draw 3s ease forwards,
+fillheart 2s ease 3s forwards;
+
+}
+
+@keyframes draw{
+to{
+stroke-dashoffset:0;
+}
+}
+
+@keyframes fillheart{
+to{
+fill:red;
+}
+}
+
+.heart{
+position:absolute;
+color:red;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="poster">
+
+<svg viewBox="0 0 512 512">
+<path d="M256 464s-208-128-208-272c0-88 72-144 144-144 56 0 96 32 120 72 24-40 64-72 120-72 72 0 144 56 144 144 0 144-208 272-208 272z"/>
+</svg>
+
+<h1>Happy Birthday Hamo🎉</h1>
+<h2 id="name"></h2>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+const name = params.get("name");
+
+document.getElementById("name").innerText = name;
+
+function createHeart(){
+
+const heart=document.createElement("div")
+
+heart.className="heart"
+
+heart.innerHTML="❤"
+
+heart.style.left=Math.random()*100+"vw"
+
+heart.style.fontSize=(20+Math.random()*40)+"px"
+
 heart.style.animationDuration=(3+Math.random()*5)+"s"
 
 document.body.appendChild(heart)
